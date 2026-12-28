@@ -575,18 +575,6 @@ impl From<LoginSuccess> for UserCreds {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use static_assertions::assert_impl_all;
-
-    use super::BackendClient;
-
-    // We have to ensure the client can be cloned, since its
-    // used independently by different tasks. And because its
-    // sent between tasks, it has to be both Send and Sync, too.
-    assert_impl_all!(BackendClient: Clone, Send, Sync);
-}
-
 #[derive(Clone, Debug, Serialize, Builder)]
 #[serde(rename_all = "snake_case")]
 pub struct RolloutRequest {
@@ -669,4 +657,16 @@ pub struct CreateRolloutParams<'a> {
     pub monitor: &'a BoxedMonitor,
     #[builder(default = false)]
     pub force: bool,
+}
+
+#[cfg(test)]
+mod tests {
+    use static_assertions::assert_impl_all;
+
+    use super::BackendClient;
+
+    // We have to ensure the client can be cloned, since its
+    // used independently by different tasks. And because its
+    // sent between tasks, it has to be both Send and Sync, too.
+    assert_impl_all!(BackendClient: Clone, Send, Sync);
 }
